@@ -1,0 +1,10 @@
+id: "002"
+title: "Fix palindrome check off-by-one"
+description: |
+  The is_palindrome function checks whether a string reads the same forwards and backwards.
+  It has an off-by-one error in the index comparison that causes it to always return False
+  for palindromes longer than 1 character.
+
+  Expected: is_palindrome("racecar") should return True
+  Actual: is_palindrome("racecar") returns False (IndexError on some inputs)
+module: strings

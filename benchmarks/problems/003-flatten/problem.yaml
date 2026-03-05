@@ -1,0 +1,10 @@
+id: "003"
+title: "Fix recursive list flattening"
+description: |
+  The flatten function should recursively flatten nested lists of arbitrary depth
+  into a single flat list. Currently it only handles one level of nesting —
+  deeply nested lists are not flattened.
+
+  Expected: flatten([1, [2, [3, 4]], 5]) should return [1, 2, 3, 4, 5]
+  Actual: flatten([1, [2, [3, 4]], 5]) returns [1, 2, [3, 4], 5]
+module: collections_utils

@@ -1,0 +1,37 @@
+generation: gen-000
+timestamp: '2026-03-05T03:38:55.412519+00:00'
+summary:
+  total: 5
+  resolved: 5
+  resolve_rate: 1.0
+  avg_duration_seconds: 8.62
+config:
+  model: sonnet
+  timeout_seconds: 120
+  max_retries: 0
+results:
+- problem_id: '001'
+  resolved: true
+  error: null
+  duration_seconds: 7.543935060501099
+  agent_output_length: 487
+- problem_id: '002'
+  resolved: true
+  error: null
+  duration_seconds: 10.237912893295288
+  agent_output_length: 419
+- problem_id: '003'
+  resolved: true
+  error: null
+  duration_seconds: 6.150911092758179
+  agent_output_length: 266
+- problem_id: '004'
+  resolved: true
+  error: null
+  duration_seconds: 9.596900939941406
+  agent_output_length: 646
+- problem_id: '005'
+  resolved: true
+  error: null
+  duration_seconds: 9.591074228286743
+  agent_output_length: 555

@@ -1,0 +1,10 @@
+id: "001"
+title: "Fix moving average window slice"
+description: |
+  The moving_average function calculates a sliding window average over a list of numbers.
+  However, it produces incorrect results — the averages are too low because the window
+  slice is off by one, including fewer elements than the specified window_size.
+
+  Expected: moving_average([1, 2, 3, 4, 5], 3) should return [2.0, 3.0, 4.0]
+  Actual: moving_average([1, 2, 3, 4, 5], 3) returns [1.0, 1.6666..., 2.3333...]
+module: stats
