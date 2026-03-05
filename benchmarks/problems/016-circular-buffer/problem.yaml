@@ -1,0 +1,14 @@
+id: "016"
+title: "Fix circular buffer with multiple bugs"
+description: |
+  The CircularBuffer class implements a fixed-size ring buffer. It has multiple bugs:
+
+  1. write() doesn't handle the case where the buffer is full — it should raise
+     a BufferFullError instead of silently overwriting
+  2. read() returns the wrong element because the read pointer advances BEFORE
+     reading instead of after
+  3. overwrite() is supposed to force-write even when full (advancing the read
+     pointer), but it doesn't advance the read pointer
+
+  All three bugs need to be fixed for the tests to pass.
+module: circular_buffer

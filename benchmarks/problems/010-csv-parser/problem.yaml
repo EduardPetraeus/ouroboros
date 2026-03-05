@@ -1,0 +1,10 @@
+id: "010"
+title: "Fix CSV parser quoted field handling"
+description: |
+  The parse_csv function parses a CSV string into a list of rows (list of lists).
+  It doesn't handle quoted fields correctly — fields containing commas within
+  double quotes are split incorrectly.
+
+  Expected: parse_csv('"name","city, state"\n') returns [["name", "city, state"]]
+  Actual: Splits "city, state" into two separate fields
+module: csv_parser

@@ -1,0 +1,9 @@
+id: "022"
+title: "Fix text diff algorithm"
+description: |
+  The diff function computes the Longest Common Subsequence (LCS) based diff
+  between two texts (line-by-line). Users report it produces wrong output
+  for insertions at the start and deletions at the end. The unified format
+  output is also wrong — context lines are missing and the hunk header
+  line numbers are off.
+module: differ

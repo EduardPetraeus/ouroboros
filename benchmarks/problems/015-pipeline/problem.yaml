@@ -1,0 +1,14 @@
+id: "015"
+title: "Fix data pipeline filter and transform ordering"
+description: |
+  The Pipeline class chains filter and transform operations on a list of records.
+  Two bugs:
+  1. filter() and transform() return new Pipeline instances but don't carry over
+     the accumulated operations — each new Pipeline starts fresh
+  2. execute() applies transforms before filters, which means filters see
+     transformed data instead of original data
+
+  Expected: Pipeline(data).filter(fn).transform(fn).execute() applies filter
+  first on original data, then transforms the filtered results.
+  Actual: Operations are lost when chaining, and ordering is wrong.
+module: pipeline

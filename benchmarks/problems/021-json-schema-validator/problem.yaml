@@ -1,0 +1,7 @@
+id: "021"
+title: "Fix JSON schema validator"
+description: |
+  Users report that the validate() function passes invalid data in several cases.
+  Nested object validation doesn't seem to work, and arrays with typed items
+  aren't checked. The optional/required field distinction is also broken.
+module: schema_validator

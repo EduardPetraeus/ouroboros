@@ -1,0 +1,16 @@
+id: "018"
+title: "Fix trie data structure"
+description: |
+  The Trie class implements a prefix tree for string storage and lookup.
+  Multiple bugs:
+
+  1. search() returns True for any prefix, not just complete words.
+     It should only return True if the word was explicitly inserted
+     (is_end flag is not checked)
+  2. starts_with() always returns True because it doesn't actually
+     traverse the trie — it just checks if the prefix is non-empty
+  3. delete() doesn't check if the word exists before trying to delete,
+     and doesn't clean up empty nodes
+
+  All three methods need fixes for tests to pass.
+module: trie

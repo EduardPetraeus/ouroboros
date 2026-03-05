@@ -1,0 +1,19 @@
+[
+  {
+    "generation": "gen-001",
+    "status": "accepted",
+    "current_rate": 1.0,
+    "previous_rate": 0.95,
+    "delta": 0.05,
+    "mutations": [
+      "src/ouroboros/agent/prompts/fix.md",
+      "src/ouroboros/agent/prompts/diagnose.md"
+    ]
+  },
+  {
+    "generation": "gen-002",
+    "status": "skipped",
+    "reason": "current generation already at 100%",
+    "current_rate": 1.0
+  }
+]

@@ -1,0 +1,13 @@
+id: "014"
+title: "Fix retry decorator exception handling"
+description: |
+  The retry decorator should catch exceptions and retry the function up to
+  max_retries times. The bugs:
+  1. It catches ALL exceptions instead of only the specified exception types
+  2. It doesn't re-raise the last exception after all retries are exhausted
+  3. The delay between retries uses multiplication instead of the sleep function
+
+  Expected: retry(max_retries=3, exceptions=(ValueError,)) retries only on
+  ValueError, raises the last exception after 3 failed attempts.
+  Actual: Catches everything, returns None after failures instead of raising.
+module: retry

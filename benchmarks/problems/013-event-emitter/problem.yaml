@@ -1,0 +1,13 @@
+id: "013"
+title: "Fix event emitter once() handler"
+description: |
+  The EventEmitter class supports on() for persistent handlers and once()
+  for single-use handlers. The bug is that once() handlers are never
+  removed after firing — they keep getting called on every emit.
+
+  Also, removing a handler during emit causes a RuntimeError because the
+  handler list is modified during iteration.
+
+  Expected: once() handler fires exactly once, then is automatically removed.
+  Actual: once() handler fires on every emit (same as on()).
+module: events

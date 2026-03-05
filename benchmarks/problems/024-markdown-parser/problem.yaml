@@ -1,0 +1,8 @@
+id: "024"
+title: "Fix markdown to HTML converter"
+description: |
+  The markdown_to_html function converts a subset of Markdown to HTML.
+  Users report that nested formatting doesn't work (bold inside italic),
+  multi-line paragraphs are split incorrectly, and code blocks eat the
+  line after them. Headers with trailing hashes aren't cleaned up either.
+module: markdown

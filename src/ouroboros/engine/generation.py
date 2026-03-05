@@ -7,7 +7,12 @@ REPO_ROOT = Path(__file__).resolve().parents[3]
 
 
 def tag_generation(generation: str, message: str | None = None) -> None:
-    """Create a git tag for a generation."""
+    """Create a git tag for a generation. Skips if tag already exists."""
+    existing = list_generations()
+    if generation in existing:
+        print(f"Tag {generation} already exists, skipping")
+        return
+
     tag_msg = message or f"Generation {generation}"
     subprocess.run(
         ["git", "tag", "-a", generation, "-m", tag_msg],

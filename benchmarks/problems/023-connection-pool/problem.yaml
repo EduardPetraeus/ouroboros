@@ -1,0 +1,8 @@
+id: "023"
+title: "Fix connection pool resource management"
+description: |
+  The ConnectionPool class manages reusable connections. Several issues:
+  connections aren't properly returned to the pool, the max_size limit isn't
+  enforced, and releasing a connection that was never acquired doesn't raise
+  an error. Also, using the pool as a context manager doesn't work correctly.
+module: pool
