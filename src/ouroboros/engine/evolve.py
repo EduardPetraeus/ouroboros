@@ -6,27 +6,53 @@ Usage:
 
 import argparse
 import json
+import py_compile
 import subprocess
-import sys
-import time
 from datetime import datetime, timezone
 from pathlib import Path
 
 import yaml
 
 from ouroboros.engine.analyzer import analyze_failures, format_analysis
-from ouroboros.engine.generation import get_current_generation, tag_generation
-from ouroboros.engine.harness import call_agent, load_genome, build_prompt, run
+from ouroboros.engine.generation import (
+    get_current_generation,
+    tag_generation,
+    validate_generation_name,
+)
+from ouroboros.engine.harness import run
 from ouroboros.engine.mutator import (
+    AGENT_DIR,
     apply_mutations,
     backup_genome,
     propose_mutations,
     revert_mutations,
 )
-from ouroboros.engine.tracker import load_results, save_results
+from ouroboros.engine.tracker import load_results
 
 REPO_ROOT = Path(__file__).resolve().parents[3]
 STATUS_PATH = REPO_ROOT / "STATUS.md"
+
+
+def verify_genome_integrity() -> list[str]:
+    """Verify mutated genome files are syntactically valid.
+
+    Returns list of error messages (empty = all OK).
+    """
+    errors = []
+    for py_file in AGENT_DIR.rglob("*.py"):
+        try:
+            py_compile.compile(str(py_file), doraise=True)
+        except py_compile.PyCompileError as e:
+            errors.append(f"Syntax error in {py_file.name}: {e}")
+
+    for yaml_file in AGENT_DIR.rglob("*.yaml"):
+        try:
+            content = yaml_file.read_text()
+            yaml.safe_load(content)
+        except yaml.YAMLError as e:
+            errors.append(f"YAML error in {yaml_file.name}: {e}")
+
+    return errors
 
 
 def update_status(phase: str, detail: str) -> None:
@@ -116,7 +142,7 @@ def evolve_one_generation(
     print(format_analysis(analysis))
 
     # Step 4: Propose mutations
-    print(f"\nProposing genome mutations...")
+    print("\nProposing genome mutations...")
     update_status("Mutating", f"Proposing edits for {next_gen}")
 
     try:
@@ -138,16 +164,31 @@ def evolve_one_generation(
     backups = backup_genome()
 
     # Step 6: Apply mutations
-    print(f"\nApplying mutations...")
+    print("\nApplying mutations...")
     modified = apply_mutations(mutations)
     print(f"Modified: {modified}")
+
+    # Step 6b: Verify integrity of mutated genome
+    integrity_errors = verify_genome_integrity()
+    if integrity_errors:
+        print("\nIntegrity check failed:")
+        for err in integrity_errors:
+            print(f"  - {err}")
+        print("Reverting mutations...")
+        revert_mutations(mutations, backups)
+        return {
+            "generation": next_gen,
+            "status": "failed",
+            "reason": f"integrity check failed: {integrity_errors[0]}",
+            "current_rate": current_rate,
+        }
 
     # Step 7: Validate — run evaluation with mutated genome
     print(f"\nValidating mutated genome ({next_gen})...")
     update_status("Validating", f"Running {next_gen} evaluation")
 
     try:
-        new_results_list = run(next_gen, target, max_problems)
+        run(next_gen, target, max_problems)
         new_results = load_results(next_gen)
         new_rate = new_results["summary"]["resolve_rate"]
     except Exception as e:
@@ -222,6 +263,7 @@ def evolve(
         eval_problems = problems
 
     current_gen = start_gen or get_current_generation() or "gen-000"
+    validate_generation_name(current_gen)
     print(f"Starting evolution from {current_gen}")
     print(f"Target: {target} | Problems: {len(eval_problems)} | Generations: {num_generations}")
 

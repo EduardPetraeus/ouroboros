@@ -6,16 +6,19 @@ the agent's prompts, tools, and config.
 
 import os
 import re
+import shutil
 import subprocess
 from pathlib import Path
 
-import yaml
 
 from ouroboros.engine.analyzer import analyze_failures, format_analysis
 
 REPO_ROOT = Path(__file__).resolve().parents[3]
 AGENT_DIR = REPO_ROOT / "src" / "ouroboros" / "agent"
-CLAUDE_BIN = "/opt/homebrew/bin/claude"
+CLAUDE_BIN = shutil.which("claude") or "/opt/homebrew/bin/claude"
+
+MAX_MUTATION_SIZE_BYTES = 50_000  # 50KB per file
+MAX_MUTATIONS_PER_GENERATION = 5
 
 MUTATION_SYSTEM_PROMPT = """\
 You are a genome engineer for a self-improving coding agent.
@@ -112,14 +115,38 @@ def parse_mutations(response: str) -> dict[str, str]:
 
 
 def apply_mutations(mutations: dict[str, str]) -> list[str]:
-    """Apply mutations to genome files. Returns list of modified file paths."""
+    """Apply mutations to genome files. Returns list of modified file paths.
+
+    Security: validates paths resolve inside agent/ and enforces size limits.
+    """
+    if len(mutations) > MAX_MUTATIONS_PER_GENERATION:
+        print(f"BLOCKED: {len(mutations)} mutations exceeds limit of {MAX_MUTATIONS_PER_GENERATION}")
+        mutations = dict(list(mutations.items())[:MAX_MUTATIONS_PER_GENERATION])
+
+    allowed_dir = (REPO_ROOT / "src" / "ouroboros" / "agent").resolve()
     modified = []
+
     for filepath, content in mutations.items():
-        full_path = REPO_ROOT / filepath
-        if full_path.exists() or full_path.parent.exists():
-            full_path.parent.mkdir(parents=True, exist_ok=True)
-            full_path.write_text(content)
-            modified.append(filepath)
+        # Resolve to catch path traversal via ../
+        full_path = (REPO_ROOT / filepath).resolve()
+
+        if not str(full_path).startswith(str(allowed_dir) + os.sep):
+            print(f"BLOCKED: {filepath} resolves outside agent/ directory")
+            continue
+
+        # Only allow modifying existing files (no arbitrary file creation)
+        if not full_path.exists():
+            print(f"BLOCKED: {filepath} does not exist (no new file creation)")
+            continue
+
+        # Enforce size limit
+        if len(content.encode("utf-8")) > MAX_MUTATION_SIZE_BYTES:
+            print(f"BLOCKED: {filepath} content exceeds {MAX_MUTATION_SIZE_BYTES} byte limit")
+            continue
+
+        full_path.write_text(content)
+        modified.append(filepath)
+
     return modified
 
 

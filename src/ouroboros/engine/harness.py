@@ -1,6 +1,7 @@
 """Harness: orchestrates running the agent genome against benchmark problems."""
 
 import argparse
+import shutil
 import subprocess
 import sys
 import time
@@ -13,7 +14,7 @@ from ouroboros.engine.tracker import save_results
 
 REPO_ROOT = Path(__file__).resolve().parents[3]
 AGENT_DIR = REPO_ROOT / "src" / "ouroboros" / "agent"
-CLAUDE_BIN = "/opt/homebrew/bin/claude"
+CLAUDE_BIN = shutil.which("claude") or "/opt/homebrew/bin/claude"
 
 
 def load_genome() -> dict:
@@ -147,6 +148,9 @@ def main():
     parser.add_argument("--target", choices=["mini", "swe-bench"], default="mini")
     parser.add_argument("--problems", type=int, default=None, help="Max problems to run")
     args = parser.parse_args()
+
+    from ouroboros.engine.generation import validate_generation_name
+    validate_generation_name(args.generation)
 
     results = run(args.generation, args.target, args.problems)
 

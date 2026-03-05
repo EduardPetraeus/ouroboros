@@ -79,10 +79,16 @@ ouroboros/
 
 ## Safety
 
-- All untrusted code runs in Docker containers (isolated Linux VM)
+- **AST-based code safety check** — LLM-generated code is scanned for dangerous imports (os, subprocess, socket, etc.) and builtins (eval, exec) before execution
+- **Stripped subprocess environment** — scored code runs with minimal PATH, no HOME access
+- **Path traversal protection** — mutator validates all file paths resolve inside `agent/` directory
+- **Input validation** — generation names, module names validated against strict patterns
+- **Mutation limits** — max 5 files, 50KB per file, existing files only (no arbitrary creation)
+- **Post-mutation integrity check** — Python syntax and YAML validity verified after every mutation
 - The evolution engine is fixed and never modified by the agent
 - Every generation is a tagged git commit with full rollback capability
 - No API keys needed — uses `claude -p` on Max subscription
+- **Planned:** Docker containerization for full sandbox isolation
 
 ## Roadmap
 

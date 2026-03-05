@@ -1,13 +1,13 @@
 """Code search utility for finding relevant code in a repository."""
 
 import re
-from pathlib import Path
 
 
 def search_functions(code: str, name_pattern: str) -> list[dict]:
-    """Find function definitions matching a pattern in source code."""
+    """Find function definitions matching a literal name in source code."""
     results = []
-    pattern = re.compile(rf"def\s+({name_pattern})\s*\(([^)]*)\).*?:", re.MULTILINE)
+    escaped = re.escape(name_pattern)
+    pattern = re.compile(rf"def\s+({escaped})\s*\(([^)]*)\).*?:", re.MULTILINE)
 
     for match in pattern.finditer(code):
         func_name = match.group(1)
@@ -23,9 +23,10 @@ def search_functions(code: str, name_pattern: str) -> list[dict]:
 
 
 def search_classes(code: str, name_pattern: str) -> list[dict]:
-    """Find class definitions matching a pattern in source code."""
+    """Find class definitions matching a literal name in source code."""
     results = []
-    pattern = re.compile(rf"class\s+({name_pattern})\s*[\(:]", re.MULTILINE)
+    escaped = re.escape(name_pattern)
+    pattern = re.compile(rf"class\s+({escaped})\s*[\(:]", re.MULTILINE)
 
     for match in pattern.finditer(code):
         class_name = match.group(1)

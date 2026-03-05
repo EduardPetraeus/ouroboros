@@ -18,11 +18,11 @@ def test_save_and_load_results():
     with tempfile.TemporaryDirectory() as tmpdir:
         tmppath = Path(tmpdir)
         with patch("ouroboros.engine.tracker.GENERATIONS_DIR", tmppath):
-            save_results("gen-test", results, genome)
+            save_results("gen-999", results, genome)
 
-            data = load_results("gen-test")
+            data = load_results("gen-999")
 
-            assert data["generation"] == "gen-test"
+            assert data["generation"] == "gen-999"
             assert data["summary"]["total"] == 2
             assert data["summary"]["resolved"] == 1
             assert data["summary"]["resolve_rate"] == 0.5
@@ -38,11 +38,11 @@ def test_save_creates_yaml_and_json():
     with tempfile.TemporaryDirectory() as tmpdir:
         tmppath = Path(tmpdir)
         with patch("ouroboros.engine.tracker.GENERATIONS_DIR", tmppath):
-            save_results("gen-test", results, genome)
+            save_results("gen-999", results, genome)
 
-            assert (tmppath / "gen-test.yaml").exists()
-            assert (tmppath / "gen-test.json").exists()
+            assert (tmppath / "gen-999.yaml").exists()
+            assert (tmppath / "gen-999.json").exists()
 
-            with open(tmppath / "gen-test.json") as f:
+            with open(tmppath / "gen-999.json") as f:
                 data = json.load(f)
             assert data["summary"]["resolved"] == 1
