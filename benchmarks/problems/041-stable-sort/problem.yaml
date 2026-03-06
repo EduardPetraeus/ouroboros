@@ -1,0 +1,12 @@
+id: "041"
+title: "Fix stable merge sort"
+description: |
+  The merge_sort function sorts a list of (key, value) tuples by key, but
+  it is NOT stable. When two elements have equal keys, their original
+  relative order is not preserved. The bug is in the merge step: the
+  comparison uses strict less-than (<) for the left element, which means
+  equal elements from the right half are taken first, breaking stability.
+
+  Expected: merge_sort([(1,'a'), (2,'b'), (1,'c')]) -> [(1,'a'), (1,'c'), (2,'b')]
+  Actual:   merge_sort([(1,'a'), (2,'b'), (1,'c')]) -> [(1,'c'), (1,'a'), (2,'b')]
+module: merge_sort

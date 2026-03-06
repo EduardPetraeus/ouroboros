@@ -1,0 +1,11 @@
+id: "047"
+title: "Fix template engine multiple replacements"
+description: |
+  The template_engine module renders simple templates by substituting {{ variable }}
+  placeholders with values from a context dict. It also supports a default filter
+  syntax: {{ variable | default: fallback }}.
+
+  The bug is that str.replace is called with count=1 internally, so only the first
+  occurrence of each variable placeholder gets replaced. If the same variable appears
+  multiple times in the template, subsequent occurrences are left as raw {{ var }} text.
+module: template_engine

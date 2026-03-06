@@ -1,0 +1,16 @@
+id: "038"
+title: "Fix debounce returning stale result"
+description: |
+  A Debouncer class wraps a function so that rapid successive calls are
+  collapsed — only the LAST call's arguments should be used when the debounce
+  period expires. Calling `trigger(*args)` stores the pending args and resets
+  the timer. Calling `flush()` executes the function with the most recent args.
+
+  The bug is that `trigger` captures the arguments from the FIRST call and
+  never updates them on subsequent calls. It correctly resets the timer, but
+  when `flush()` finally executes, it uses stale arguments from the first
+  invocation.
+
+  Expected: After multiple triggers, flush uses the LAST trigger's arguments.
+  Actual: flush always uses the FIRST trigger's arguments.
+module: debouncer

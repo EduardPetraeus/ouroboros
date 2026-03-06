@@ -12,9 +12,7 @@ _GENERATION_NAME_PATTERN = re.compile(r"^gen-\d{3,}$")
 def validate_generation_name(name: str) -> None:
     """Validate that a generation name matches the expected format."""
     if not _GENERATION_NAME_PATTERN.match(name):
-        raise ValueError(
-            f"Invalid generation name: {name!r} (must match gen-NNN format)"
-        )
+        raise ValueError(f"Invalid generation name: {name!r} (must match gen-NNN format)")
 
 
 def tag_generation(generation: str, message: str | None = None) -> None:

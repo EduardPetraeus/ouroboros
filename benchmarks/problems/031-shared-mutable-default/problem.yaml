@@ -1,0 +1,10 @@
+id: "031"
+title: "Fix shared mutable default"
+description: |
+  The UserSession class uses a mutable default argument (list) in __init__
+  for the `history` parameter. This causes all instances created without
+  an explicit history argument to share the same underlying list object.
+
+  Expected: Each UserSession instance has its own independent history list.
+  Actual: Appending to one session's history affects all other sessions.
+module: user_session

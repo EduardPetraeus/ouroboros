@@ -4,6 +4,7 @@ class PoolExhaustedError(Exception):
 
 class Connection:
     """Simulated connection object."""
+
     _counter = 0
 
     def __init__(self):

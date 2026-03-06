@@ -1,0 +1,12 @@
+id: "050"
+title: "Fix ETL pipeline dropping valid partial records"
+description: |
+  The etl_pipeline module implements a simple Extract-Transform-Load pipeline.
+  The transform step should clean records by dropping only those where ALL fields
+  are None (completely empty records). Records with some None fields and some real
+  values are valid partial records and must be kept.
+
+  The bug is that the filter condition uses `any(v is None ...)` instead of
+  `all(v is None ...)`, causing it to drop records where ANY field is None.
+  This silently loses valid partial data — a critical bug in data pipelines.
+module: etl_pipeline

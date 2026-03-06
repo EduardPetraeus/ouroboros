@@ -1,0 +1,13 @@
+id: "027"
+title: "Fix repository find_by_criteria validation"
+description: |
+  The user_repository module implements the Repository pattern on top of a simple
+  in-memory database module. The find_by_criteria method should filter users by
+  matching field values from a criteria dict.
+
+  However, when called with an empty criteria dict {}, it should raise a ValueError
+  (to prevent accidental "select all" queries), but instead it silently returns all
+  records unfiltered. The bug is in user_repository.py — the database module is correct.
+module: user_repository
+extra_modules:
+  - database

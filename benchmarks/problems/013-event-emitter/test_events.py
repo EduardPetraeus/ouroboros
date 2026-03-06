@@ -33,7 +33,10 @@ def test_mixed_on_and_once():
 
 def test_off():
     results = []
-    handler = lambda x: results.append(x)
+
+    def handler(x):
+        results.append(x)
+
     ee = EventEmitter()
     ee.on("data", handler)
     ee.emit("data", 1)

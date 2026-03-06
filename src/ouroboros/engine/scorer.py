@@ -7,12 +7,32 @@ import tempfile
 from pathlib import Path
 
 # Imports that indicate potentially dangerous code from LLM output
-_DANGEROUS_MODULES = frozenset({
-    "os", "subprocess", "sys", "shutil", "socket", "http", "urllib",
-    "requests", "ctypes", "importlib", "code", "codeop", "compileall",
-    "multiprocessing", "signal", "webbrowser", "ftplib", "smtplib",
-    "xmlrpc", "pickle", "shelve", "marshal",
-})
+_DANGEROUS_MODULES = frozenset(
+    {
+        "os",
+        "subprocess",
+        "sys",
+        "shutil",
+        "socket",
+        "http",
+        "urllib",
+        "requests",
+        "ctypes",
+        "importlib",
+        "code",
+        "codeop",
+        "compileall",
+        "multiprocessing",
+        "signal",
+        "webbrowser",
+        "ftplib",
+        "smtplib",
+        "xmlrpc",
+        "pickle",
+        "shelve",
+        "marshal",
+    }
+)
 
 _MODULE_NAME_PATTERN = re.compile(r"^[a-z_][a-z0-9_]*$")
 
@@ -120,12 +140,17 @@ def score_patch(problem: dict, agent_output: str) -> dict:
         module_file = tmppath / f"{module_name}.py"
         module_file.write_text(fixed_code)
 
+        # Write extra modules (for multi-file problems)
+        for extra_name, extra_code in problem.get("extra_modules", {}).items():
+            (tmppath / f"{extra_name}.py").write_text(extra_code)
+
         # Write the test file
         test_file = tmppath / f"test_{module_name}.py"
         test_file.write_text(problem["test_code"])
 
         # Run tests with stripped environment for defense-in-depth
         import os
+
         safe_env = {
             "PATH": "/usr/bin:/usr/local/bin",
             "HOME": tmpdir,

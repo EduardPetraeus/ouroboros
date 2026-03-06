@@ -1,0 +1,6 @@
+name: full-evolution
+description: Full evolution with all 50 problems and 10 generations
+target: mini
+generations: 10
+backend: claude-cli
+model: sonnet

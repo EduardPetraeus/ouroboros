@@ -1,0 +1,11 @@
+id: "045"
+title: "Fix topological sort cycle detection"
+description: |
+  A topological sort (Kahn's algorithm) implementation does NOT detect cycles.
+  When the input graph contains a cycle, the algorithm silently returns a
+  partial ordering (only the nodes that had in-degree 0) instead of raising
+  a ValueError. This means callers get incorrect results without any warning.
+
+  Expected: topo_sort with a cyclic graph raises ValueError.
+  Actual: topo_sort with a cyclic graph returns a partial list silently.
+module: topo_sort

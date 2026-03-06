@@ -1,0 +1,11 @@
+id: "034"
+title: "Fix missing deep copy in snapshot"
+description: |
+  The StateManager class provides save_snapshot and restore_snapshot methods
+  for checkpoint/restore functionality. However, save_snapshot stores a
+  direct reference to the state dict instead of a deep copy. This means
+  mutations to the live state also silently corrupt the saved snapshot.
+
+  Expected: Snapshots are immutable once saved; later state changes don't affect them.
+  Actual: Modifying state after save_snapshot also modifies the snapshot.
+module: state_manager

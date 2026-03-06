@@ -31,6 +31,7 @@ def test_max_size_enforced():
 def test_release_unknown_connection():
     pool = ConnectionPool(max_size=2)
     from pool import Connection
+
     unknown = Connection()
     with pytest.raises(ValueError):
         pool.release(unknown)

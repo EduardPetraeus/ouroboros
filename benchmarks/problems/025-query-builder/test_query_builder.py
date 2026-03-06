@@ -19,12 +19,7 @@ def test_where():
 
 
 def test_multiple_where_and():
-    sql, params = (
-        QueryBuilder("users")
-        .where("age > ?", 18)
-        .where("active = ?", True)
-        .build()
-    )
+    sql, params = QueryBuilder("users").where("age > ?", 18).where("active = ?", True).build()
     assert "WHERE age > ? AND active = ?" in sql
     assert params == [18, True]
 
@@ -35,12 +30,7 @@ def test_order_by():
 
 
 def test_where_before_order():
-    sql, _ = (
-        QueryBuilder("users")
-        .where("active = ?", True)
-        .order_by("name")
-        .build()
-    )
+    sql, _ = QueryBuilder("users").where("active = ?", True).order_by("name").build()
     # WHERE must come before ORDER BY
     where_pos = sql.index("WHERE")
     order_pos = sql.index("ORDER BY")

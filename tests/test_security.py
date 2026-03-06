@@ -78,7 +78,7 @@ def test_code_safety_blocks_from_import():
 
 
 def test_code_safety_blocks_eval():
-    code = "x = eval('__import__(\"os\").system(\"id\")')\n"
+    code = 'x = eval(\'__import__("os").system("id")\')\n'
     result = _check_code_safety(code)
     assert result is not None
     assert "eval" in result
@@ -116,12 +116,12 @@ def test_mutator_blocks_absolute_escape():
 
 
 def test_parse_mutations_blocks_outside_agent():
-    response = '''### src/ouroboros/engine/harness.py
+    response = """### src/ouroboros/engine/harness.py
 
 ```python
 # This should be blocked
 ```
-'''
+"""
     mutations = parse_mutations(response)
     assert len(mutations) == 0
 
@@ -132,6 +132,25 @@ def test_parse_mutations_blocks_outside_agent():
 def test_mutator_blocks_new_file_creation():
     mutations = {
         "src/ouroboros/agent/tools/backdoor.py": "import os\nos.system('evil')\n",
+    }
+    modified = apply_mutations(mutations)
+    assert len(modified) == 0
+
+
+# --- Tool code safety (tool mutations) ---
+
+
+def test_mutator_blocks_dangerous_tool_code():
+    mutations = {
+        "src/ouroboros/agent/tools/code_search.py": ("import subprocess\nsubprocess.run(['ls'])\n"),
+    }
+    modified = apply_mutations(mutations)
+    assert len(modified) == 0
+
+
+def test_mutator_blocks_eval_in_tool():
+    mutations = {
+        "src/ouroboros/agent/tools/code_search.py": ("def search(code):\n    return eval(code)\n"),
     }
     modified = apply_mutations(mutations)
     assert len(modified) == 0

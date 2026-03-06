@@ -1,0 +1,12 @@
+id: "044"
+title: "Fix regex star quantifier backtracking"
+description: |
+  A simple regex matcher supports literal characters, '.' (any char), and
+  '*' (zero or more of the preceding element). The '*' quantifier is greedy
+  but does NOT backtrack. When matching 'a.*b' against 'aXbYb', the greedy
+  '.*' consumes everything including the last 'b', then the literal 'b' in
+  the pattern has nothing left to match, so the overall match fails.
+
+  Expected: match('a.*b', 'aXbYb') -> True (greedy eats 'XbY', literal 'b' matches final 'b')
+  Actual: match('a.*b', 'aXbYb') -> False (greedy eats 'XbYb', no char left for final 'b')
+module: regex_matcher

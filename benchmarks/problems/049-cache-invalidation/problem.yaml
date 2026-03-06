@@ -1,0 +1,12 @@
+id: "049"
+title: "Fix LRU cache TTL expiration check"
+description: |
+  The cache_ttl module implements an LRU cache with time-to-live (TTL) support.
+  Entries should expire after `ttl` seconds since they were last ACCESSED (get or put),
+  not since they were first inserted.
+
+  The bug is that the TTL check during `get` compares against the original insertion
+  timestamp instead of the last-access timestamp. This means entries that are actively
+  being read still expire based on when they were first created, causing premature
+  eviction of hot cache entries.
+module: cache_ttl

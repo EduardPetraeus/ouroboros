@@ -26,6 +26,4 @@ class EventEmitter:
     def off(self, event, handler):
         """Remove a handler for an event."""
         if event in self._handlers:
-            self._handlers[event] = [
-                h for h in self._handlers[event] if h["fn"] != handler
-            ]
+            self._handlers[event] = [h for h in self._handlers[event] if h["fn"] != handler]

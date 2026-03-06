@@ -28,7 +28,7 @@ def load_problems() -> list[dict]:
         if not code_path.exists() or not test_path.exists():
             continue
 
-        problems.append({
+        problem = {
             "id": meta["id"],
             "title": meta["title"],
             "description": meta["description"],
@@ -37,6 +37,17 @@ def load_problems() -> list[dict]:
             "test_code": test_path.read_text(),
             "code_file": f"{module}.py",
             "test_file": f"test_{module}.py",
-        })
+        }
+
+        # Load extra modules for multi-file problems
+        extra_modules = {}
+        for extra_name in meta.get("extra_modules", []):
+            extra_path = problem_dir / f"{extra_name}.py"
+            if extra_path.exists():
+                extra_modules[extra_name] = extra_path.read_text()
+        if extra_modules:
+            problem["extra_modules"] = extra_modules
+
+        problems.append(problem)
 
     return problems

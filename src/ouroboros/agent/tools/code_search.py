@@ -12,12 +12,14 @@ def search_functions(code: str, name_pattern: str) -> list[dict]:
     for match in pattern.finditer(code):
         func_name = match.group(1)
         params = match.group(2)
-        line_num = code[:match.start()].count("\n") + 1
-        results.append({
-            "name": func_name,
-            "params": params,
-            "line": line_num,
-        })
+        line_num = code[: match.start()].count("\n") + 1
+        results.append(
+            {
+                "name": func_name,
+                "params": params,
+                "line": line_num,
+            }
+        )
 
     return results
 
@@ -30,11 +32,13 @@ def search_classes(code: str, name_pattern: str) -> list[dict]:
 
     for match in pattern.finditer(code):
         class_name = match.group(1)
-        line_num = code[:match.start()].count("\n") + 1
-        results.append({
-            "name": class_name,
-            "line": line_num,
-        })
+        line_num = code[: match.start()].count("\n") + 1
+        results.append(
+            {
+                "name": class_name,
+                "line": line_num,
+            }
+        )
 
     return results
 

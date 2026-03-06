@@ -15,34 +15,19 @@ def test_transform_only():
 
 def test_filter_then_transform():
     data = [1, 2, 3, 4, 5]
-    result = (
-        Pipeline(data)
-        .filter(lambda x: x > 2)
-        .transform(lambda x: x * 10)
-        .execute()
-    )
+    result = Pipeline(data).filter(lambda x: x > 2).transform(lambda x: x * 10).execute()
     assert result == [30, 40, 50]
 
 
 def test_chained_filters():
     data = [1, 2, 3, 4, 5, 6]
-    result = (
-        Pipeline(data)
-        .filter(lambda x: x > 2)
-        .filter(lambda x: x < 6)
-        .execute()
-    )
+    result = Pipeline(data).filter(lambda x: x > 2).filter(lambda x: x < 6).execute()
     assert result == [3, 4, 5]
 
 
 def test_chained_transforms():
     data = [1, 2, 3]
-    result = (
-        Pipeline(data)
-        .transform(lambda x: x + 1)
-        .transform(lambda x: x * 2)
-        .execute()
-    )
+    result = Pipeline(data).transform(lambda x: x + 1).transform(lambda x: x * 2).execute()
     assert result == [4, 6, 8]
 
 

@@ -1,0 +1,14 @@
+id: "029"
+title: "Fix middleware chain execution order"
+description: |
+  The middleware module implements a chain-of-responsibility pattern for processing
+  requests (defined in request.py). Middleware handlers are added via `use()` and
+  should wrap each other so the last-added middleware executes first (LIFO / onion
+  model), with each calling `next_handler(request)` to pass to the inner layer.
+
+  However, the chain currently processes handlers in FIFO order (first added runs
+  first), which is incorrect. The outermost middleware should be the one added last.
+  The bug is in middleware.py — the request module is correct.
+module: middleware
+extra_modules:
+  - request

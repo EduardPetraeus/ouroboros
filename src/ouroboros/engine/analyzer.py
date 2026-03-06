@@ -25,11 +25,13 @@ def analyze_failures(generation: str) -> dict:
         "failure_ids": [f["problem_id"] for f in failures],
         "avg_duration_resolved": (
             round(sum(r["duration_seconds"] for r in successes) / len(successes), 2)
-            if successes else None
+            if successes
+            else None
         ),
         "avg_duration_failed": (
             round(sum(r["duration_seconds"] for r in failures) / len(failures), 2)
-            if failures else None
+            if failures
+            else None
         ),
     }
 
