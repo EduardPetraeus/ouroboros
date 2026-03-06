@@ -8,7 +8,7 @@ except ImportError:
 import json
 from pathlib import Path
 
-REPO_ROOT = Path(__file__).resolve().parents[4]
+REPO_ROOT = Path(__file__).resolve().parents[3]
 GENERATIONS_DIR = REPO_ROOT / "generations"
 
 
