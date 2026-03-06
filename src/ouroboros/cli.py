@@ -123,6 +123,20 @@ def cmd_add_problem(args):
     )
 
 
+def cmd_list_recipes(_args):
+    """List available evolution recipes."""
+    from ouroboros.engine.recipes import list_recipes
+
+    recipes = list_recipes()
+    if not recipes:
+        print("No recipes found. Add YAML files to recipes/ directory.")
+        return
+
+    print("Available recipes:")
+    for name in recipes:
+        print(f"  - {name}")
+
+
 def cmd_init(_args):
     """Initialize a new ouroboros workspace."""
     from pathlib import Path
@@ -202,6 +216,10 @@ def main():
     p_add.add_argument("--code-file", required=True)
     p_add.add_argument("--test-file", required=True)
     p_add.set_defaults(func=cmd_add_problem)
+
+    # list-recipes
+    p_recipes = sub.add_parser("list-recipes", help="List available evolution recipes")
+    p_recipes.set_defaults(func=cmd_list_recipes)
 
     # init
     p_init = sub.add_parser("init", help="Initialize workspace")
