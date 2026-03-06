@@ -1,0 +1,14 @@
+id: "026"
+title: "Fix config cascade override"
+description: |
+  The config_cascade module loads default settings from a defaults module and allows
+  users to override them with custom config. For nested dicts, the override should
+  do a deep merge — updating only the specified keys while preserving the rest.
+
+  However, the current implementation replaces entire nested dicts instead of merging
+  them deeply. For example, if defaults has {"logging": {"level": "INFO", "format": "json"}}
+  and the override is {"logging": {"level": "DEBUG"}}, the result should keep "format": "json"
+  but the buggy code loses it entirely.
+module: config_cascade
+extra_modules:
+  - defaults

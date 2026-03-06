@@ -1,0 +1,11 @@
+id: "032"
+title: "Fix iterator invalidation on delete"
+description: |
+  The TagCollection class has a delete_by_prefix method that removes tags
+  matching a given prefix. It iterates over the internal list with a for-loop
+  while calling list.remove() inside the loop, which modifies the list during
+  iteration and causes elements to be skipped.
+
+  Expected: All tags matching the prefix are removed.
+  Actual: Some matching tags are skipped when consecutive matches occur.
+module: tag_collection

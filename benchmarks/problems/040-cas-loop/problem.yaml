@@ -1,0 +1,14 @@
+id: "040"
+title: "Fix compare-and-swap counter missing retry loop"
+description: |
+  A CASCounter implements a lock-free counter using compare-and-swap semantics.
+  The `increment` method should read the current value, attempt a CAS, and
+  RETRY in a loop if the CAS fails (because another caller changed the value).
+
+  The bug is that `increment` attempts the CAS exactly once and returns False
+  on failure instead of retrying. In a concurrent scenario (simulated by
+  interleaving explicit steps), this causes lost updates.
+
+  Expected: increment always succeeds by retrying until CAS passes.
+  Actual: increment gives up on first CAS failure, losing the update.
+module: cas_counter

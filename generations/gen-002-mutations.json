@@ -1,0 +1,10 @@
+{
+  "generation": "gen-002",
+  "parent": "gen-001",
+  "mutations": {
+    "src/ouroboros/agent/prompts/diagnose.md": "modified"
+  },
+  "resolve_rate_before": 0.96,
+  "resolve_rate_after": 0.96,
+  "delta": 0.0
+}

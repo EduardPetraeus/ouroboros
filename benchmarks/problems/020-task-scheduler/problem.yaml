@@ -1,0 +1,15 @@
+id: "020"
+title: "Fix task scheduler with dependency resolution"
+description: |
+  The TaskScheduler class schedules tasks respecting dependencies (topological
+  sort). Multiple bugs:
+
+  1. add_task() doesn't validate that dependencies exist, leading to KeyError
+     during scheduling
+  2. get_execution_order() doesn't detect circular dependencies — it infinite
+     loops instead of raising CycleError
+  3. Tasks with no dependencies are not included in the output if they were
+     added after dependent tasks
+
+  All three must be fixed.
+module: scheduler

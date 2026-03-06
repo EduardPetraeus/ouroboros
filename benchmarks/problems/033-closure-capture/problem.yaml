@@ -1,0 +1,11 @@
+id: "033"
+title: "Fix closure variable capture in loop"
+description: |
+  The make_validators function creates a list of validator functions inside
+  a loop. Each validator should check if a value meets a specific threshold.
+  However, the closures capture the loop variable by reference, so all
+  validators end up using the final value of the loop variable.
+
+  Expected: Each validator checks against its own threshold.
+  Actual: All validators check against the last threshold in the list.
+module: validators

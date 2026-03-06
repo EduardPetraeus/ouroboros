@@ -1,0 +1,13 @@
+id: "042"
+title: "Fix min-heap sift-down child comparison"
+description: |
+  A MinHeap implementation has a bug in the _sift_down method. When a node
+  has two children, the code picks the smaller child to compare against the
+  parent — but it compares the child INDICES instead of the child VALUES
+  to decide which child is smaller. This means it always picks the left
+  child, which corrupts the heap when the right child is actually smaller.
+
+  Expected: extract_min repeatedly returns elements in ascending order.
+  Actual: after certain insert sequences, extract_min returns elements
+  out of order because the heap property is violated during sift-down.
+module: min_heap

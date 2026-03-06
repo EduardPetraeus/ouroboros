@@ -1,0 +1,15 @@
+id: "030"
+title: "Fix event bus dead observer cleanup"
+description: |
+  The event_bus module implements a publish-subscribe system using weak references
+  to avoid preventing subscriber garbage collection. Subscribers (defined in
+  subscriber.py) register callback methods, and the event bus stores weak refs.
+
+  The bug is that when the event bus notifies observers, it does not handle the case
+  where a weak reference has died (the referent was garbage collected). Calling a dead
+  weakref returns None, and the code tries to call None as a function, causing a
+  TypeError. The bus should silently skip dead references and clean them from its
+  internal list during notification.
+module: event_bus
+extra_modules:
+  - subscriber

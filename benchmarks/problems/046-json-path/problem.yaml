@@ -1,0 +1,11 @@
+id: "046"
+title: "Fix JSON path query"
+description: |
+  The json_path module provides a query function that extracts values from nested
+  dicts/lists using dot notation (e.g. "a.b.c") and array indices (e.g. "items[0]").
+
+  The bug is in the array index handling at the end of a path: when the final
+  segment contains an array index like "items[2]", it returns str(element) instead
+  of the raw element value. This means numbers come back as strings, booleans as
+  strings, and nested dicts/lists as their string representation.
+module: json_path

@@ -1,0 +1,6 @@
+name: prompt-only
+description: Evolution restricted to prompt changes only (no tool mutations)
+target: mini
+generations: 5
+backend: claude-cli
+model: sonnet

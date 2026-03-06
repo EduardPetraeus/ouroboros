@@ -1,0 +1,9 @@
+id: "025"
+title: "Fix SQL query builder"
+description: |
+  The QueryBuilder class generates SQL SELECT queries with method chaining.
+  Several users report issues: WHERE clauses with multiple conditions use
+  the wrong conjunction, ORDER BY is placed before WHERE, LIMIT doesn't
+  work with OFFSET, and parameterized values aren't collected properly
+  for safe query execution.
+module: query_builder

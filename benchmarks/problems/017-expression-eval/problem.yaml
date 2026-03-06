@@ -1,0 +1,14 @@
+id: "017"
+title: "Fix arithmetic expression evaluator"
+description: |
+  The evaluate function parses and evaluates simple arithmetic expressions
+  with +, -, *, / and parentheses. Multiple bugs:
+
+  1. Operator precedence is wrong: multiplication and division should bind
+     tighter than addition and subtraction, but currently all operators are
+     evaluated left-to-right with equal precedence
+  2. Negative numbers at the start of expression are not handled
+  3. Division should be float division but uses integer division
+
+  Example: evaluate("2 + 3 * 4") should return 14.0, not 20.0
+module: evaluator

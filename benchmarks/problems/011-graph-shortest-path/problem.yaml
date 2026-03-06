@@ -1,0 +1,12 @@
+id: "011"
+title: "Fix BFS shortest path to return path not just distance"
+description: |
+  The shortest_path function uses BFS to find the shortest path between
+  two nodes in an unweighted graph. However, it only returns the distance
+  (number of edges) instead of the actual path as a list of nodes.
+
+  Additionally, it doesn't handle the case where start equals end.
+
+  Expected: shortest_path(graph, "A", "C") returns ["A", "B", "C"]
+  Actual: Returns 2 (just the distance)
+module: graph

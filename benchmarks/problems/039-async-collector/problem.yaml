@@ -1,0 +1,15 @@
+id: "039"
+title: "Fix result collector premature completion"
+description: |
+  A ResultCollector gathers results from a known number of tasks. Each task
+  calls `submit(task_id, result)`. The collector has `is_complete` which should
+  return True only when ALL expected tasks have submitted.
+
+  The bug is that `is_complete` checks the count BEFORE incrementing it in
+  `submit`. This means the collector reports completion one call too early —
+  when n-1 of n tasks have submitted. The nth call updates the count but
+  is_complete was already wrong during that call.
+
+  Expected: is_complete returns True only after all n tasks have submitted.
+  Actual: is_complete returns True after n-1 submissions.
+module: result_collector

@@ -1,0 +1,192 @@
+{
+  "generation": "gen-001",
+  "timestamp": "2026-03-05T05:53:42.459072+00:00",
+  "summary": {
+    "total": 25,
+    "resolved": 24,
+    "resolve_rate": 0.96,
+    "avg_duration_seconds": 36.43
+  },
+  "config": {
+    "model": "haiku",
+    "timeout_seconds": 300,
+    "max_retries": 0
+  },
+  "results": [
+    {
+      "problem_id": "001",
+      "resolved": true,
+      "error": null,
+      "duration_seconds": 17.659494161605835,
+      "agent_output_length": 1692
+    },
+    {
+      "problem_id": "002",
+      "resolved": true,
+      "error": null,
+      "duration_seconds": 16.2571120262146,
+      "agent_output_length": 1196
+    },
+    {
+      "problem_id": "003",
+      "resolved": true,
+      "error": null,
+      "duration_seconds": 19.6886990070343,
+      "agent_output_length": 1308
+    },
+    {
+      "problem_id": "004",
+      "resolved": true,
+      "error": null,
+      "duration_seconds": 17.73950695991516,
+      "agent_output_length": 1913
+    },
+    {
+      "problem_id": "005",
+      "resolved": true,
+      "error": null,
+      "duration_seconds": 20.21475625038147,
+      "agent_output_length": 1728
+    },
+    {
+      "problem_id": "006",
+      "resolved": true,
+      "error": null,
+      "duration_seconds": 21.71554207801819,
+      "agent_output_length": 1575
+    },
+    {
+      "problem_id": "007",
+      "resolved": true,
+      "error": null,
+      "duration_seconds": 24.197643041610718,
+      "agent_output_length": 2475
+    },
+    {
+      "problem_id": "008",
+      "resolved": true,
+      "error": null,
+      "duration_seconds": 23.67072296142578,
+      "agent_output_length": 1930
+    },
+    {
+      "problem_id": "009",
+      "resolved": true,
+      "error": null,
+      "duration_seconds": 23.408065795898438,
+      "agent_output_length": 1836
+    },
+    {
+      "problem_id": "010",
+      "resolved": true,
+      "error": null,
+      "duration_seconds": 38.389265060424805,
+      "agent_output_length": 2026
+    },
+    {
+      "problem_id": "011",
+      "resolved": true,
+      "error": null,
+      "duration_seconds": 38.02572512626648,
+      "agent_output_length": 2133
+    },
+    {
+      "problem_id": "012",
+      "resolved": true,
+      "error": null,
+      "duration_seconds": 35.440776109695435,
+      "agent_output_length": 2406
+    },
+    {
+      "problem_id": "013",
+      "resolved": true,
+      "error": null,
+      "duration_seconds": 41.93027687072754,
+      "agent_output_length": 2784
+    },
+    {
+      "problem_id": "014",
+      "resolved": true,
+      "error": null,
+      "duration_seconds": 23.986337900161743,
+      "agent_output_length": 2127
+    },
+    {
+      "problem_id": "015",
+      "resolved": true,
+      "error": null,
+      "duration_seconds": 26.967036247253418,
+      "agent_output_length": 2390
+    },
+    {
+      "problem_id": "016",
+      "resolved": true,
+      "error": null,
+      "duration_seconds": 32.96747398376465,
+      "agent_output_length": 2953
+    },
+    {
+      "problem_id": "017",
+      "resolved": true,
+      "error": null,
+      "duration_seconds": 37.709609031677246,
+      "agent_output_length": 3758
+    },
+    {
+      "problem_id": "018",
+      "resolved": true,
+      "error": null,
+      "duration_seconds": 33.1452100276947,
+      "agent_output_length": 2997
+    },
+    {
+      "problem_id": "019",
+      "resolved": true,
+      "error": null,
+      "duration_seconds": 37.724159955978394,
+      "agent_output_length": 2284
+    },
+    {
+      "problem_id": "020",
+      "resolved": true,
+      "error": null,
+      "duration_seconds": 46.92232704162598,
+      "agent_output_length": 3218
+    },
+    {
+      "problem_id": "021",
+      "resolved": true,
+      "error": null,
+      "duration_seconds": 63.584771156311035,
+      "agent_output_length": 3574
+    },
+    {
+      "problem_id": "022",
+      "resolved": true,
+      "error": null,
+      "duration_seconds": 72.34151911735535,
+      "agent_output_length": 3472
+    },
+    {
+      "problem_id": "023",
+      "resolved": true,
+      "error": null,
+      "duration_seconds": 46.27649402618408,
+      "agent_output_length": 3204
+    },
+    {
+      "problem_id": "024",
+      "resolved": false,
+      "error": "Tests failed",
+      "duration_seconds": 124.59479403495789,
+      "agent_output_length": 3668
+    },
+    {
+      "problem_id": "025",
+      "resolved": true,
+      "error": null,
+      "duration_seconds": 26.171323776245117,
+      "agent_output_length": 3261
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+id: "037"
+title: "Fix callback registry priority ordering"
+description: |
+  A CallbackRegistry lets you register callbacks with a priority (lower number
+  = higher priority). The `fire(event)` method should invoke all registered
+  callbacks for that event in priority order.
+
+  The bug is that `fire` iterates over callbacks in registration order instead
+  of sorting by priority first. When callbacks are registered out of priority
+  order, they execute in the wrong sequence.
+
+  Expected: Callbacks fire in ascending priority order (0 before 1 before 10).
+  Actual: Callbacks fire in the order they were registered.
+module: callback_registry

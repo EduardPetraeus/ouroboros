@@ -1,0 +1,11 @@
+id: "012"
+title: "Fix sliding window rate limiter"
+description: |
+  The RateLimiter class should allow at most `max_calls` calls within any
+  sliding window of `window_seconds`. The bug is that it never removes old
+  timestamps from the window, so after max_calls total calls (regardless of
+  time), all subsequent calls are rejected.
+
+  Expected: After waiting past the window, calls should be allowed again.
+  Actual: Once max_calls is reached, all future calls are rejected forever.
+module: rate_limiter

@@ -1,0 +1,15 @@
+id: "019"
+title: "Fix URL parser with multiple edge case bugs"
+description: |
+  The parse_url function parses a URL string into its components (scheme,
+  host, port, path, query params). Multiple bugs:
+
+  1. Port parsing fails when no port is specified — it should default to
+     None, but crashes with ValueError
+  2. Query string parsing uses split("=") which breaks when values contain
+     "=" characters (e.g. base64 encoded values)
+  3. Path is not extracted when there's a query string but no explicit path
+     (e.g. "http://host?key=val" should have path "/")
+
+  All three bugs need fixing.
+module: url_parser

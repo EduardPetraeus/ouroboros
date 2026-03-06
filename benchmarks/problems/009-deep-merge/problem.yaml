@@ -1,0 +1,13 @@
+id: "009"
+title: "Fix deep dictionary merge"
+description: |
+  The deep_merge function should recursively merge two nested dictionaries.
+  When both dicts have the same key with dict values, it should merge them
+  recursively. For non-dict values, the second dict's value should win.
+
+  The bug is that it mutates the first dictionary instead of creating a new
+  one, AND it doesn't recurse into nested dicts — it just overwrites them.
+
+  Expected: deep_merge({"a": {"x": 1}}, {"a": {"y": 2}}) returns {"a": {"x": 1, "y": 2}}
+  Actual: Returns {"a": {"y": 2}} (nested dict overwritten instead of merged)
+module: merging

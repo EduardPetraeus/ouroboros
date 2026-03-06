@@ -1,0 +1,14 @@
+id: "043"
+title: "Fix B-tree node split promotion"
+description: |
+  A simple B-tree (order 3, max 2 keys per node) has a bug in its _split_child
+  method. When a full child node is split, the middle key should be promoted
+  (inserted) into the parent at the correct position. The bug is that the
+  promoted key is always appended to the end of the parent's keys list instead
+  of being inserted at the split index. This causes the parent's keys to become
+  unsorted after splitting a non-rightmost child.
+
+  Expected: inserting [10, 20, 30, 5, 15] produces a valid sorted B-tree.
+  Actual: the parent's keys are out of order after splitting, causing
+  subsequent searches to fail.
+module: btree

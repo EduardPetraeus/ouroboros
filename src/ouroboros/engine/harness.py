@@ -1,19 +1,18 @@
 """Harness: orchestrates running the agent genome against benchmark problems."""
 
 import argparse
-import subprocess
 import sys
 import time
 from pathlib import Path
 
 import yaml
 
+from ouroboros.engine.backends import get_backend
 from ouroboros.engine.scorer import score_patch
 from ouroboros.engine.tracker import save_results
 
 REPO_ROOT = Path(__file__).resolve().parents[3]
 AGENT_DIR = REPO_ROOT / "src" / "ouroboros" / "agent"
-CLAUDE_BIN = "/opt/homebrew/bin/claude"
 
 
 def load_genome() -> dict:
@@ -36,8 +35,17 @@ def build_prompt(genome: dict, problem: dict) -> tuple[str, str]:
     user_parts = [
         f"## Issue\n\n{problem['description']}",
         f"\n## Buggy Code (`{problem['module']}.py`)\n\n```python\n{problem['code']}\n```",
-        f"\n## Test File (`test_{problem['module']}.py`)\n\n```python\n{problem['test_code']}\n```",
     ]
+
+    # Include extra modules for multi-file problems
+    for extra_name, extra_code in problem.get("extra_modules", {}).items():
+        user_parts.append(
+            f"\n## Supporting Module (`{extra_name}.py`)\n\n```python\n{extra_code}\n```"
+        )
+
+    user_parts.append(
+        f"\n## Test File (`test_{problem['module']}.py`)\n\n```python\n{problem['test_code']}\n```"
+    )
 
     for phase in ["analyze", "diagnose", "fix"]:
         if phase in genome["prompts"]:
@@ -48,40 +56,30 @@ def build_prompt(genome: dict, problem: dict) -> tuple[str, str]:
 
 
 def call_agent(system_prompt: str, user_message: str, config: dict) -> str:
-    """Call claude -p with the constructed prompt and return the response."""
-    cmd = [
-        CLAUDE_BIN,
-        "-p",
-        "--output-format", "text",
-        "--system-prompt", system_prompt,
-    ]
-
+    """Call the configured backend with the constructed prompt."""
+    backend_name = config.get("backend", "claude-cli")
     model = config.get("model")
-    if model:
-        cmd.extend(["--model", model])
+    timeout = config.get("timeout_seconds", 300)
 
-    # Clean env: remove CLAUDECODE to avoid nested session detection
-    import os
-    env = {k: v for k, v in os.environ.items() if k != "CLAUDECODE"}
-
-    result = subprocess.run(
-        cmd,
-        input=user_message,
-        capture_output=True,
-        text=True,
-        timeout=config.get("timeout_seconds", 300),
-        env=env,
-    )
-
-    if result.returncode != 0:
-        raise RuntimeError(f"claude -p failed (exit {result.returncode}): {result.stderr[:500]}")
-
-    return result.stdout
+    backend = get_backend(backend_name, model=model, timeout=timeout)
+    return backend.generate(system_prompt, user_message)
 
 
-def run(generation: str, target: str, max_problems: int | None = None) -> list[dict]:
+def run(
+    generation: str,
+    target: str,
+    max_problems: int | None = None,
+    backend_name: str | None = None,
+    model: str | None = None,
+) -> list[dict]:
     """Run a full evaluation of the current genome against a benchmark target."""
     genome = load_genome()
+
+    # CLI overrides for backend/model
+    if backend_name:
+        genome["config"]["backend"] = backend_name
+    if model:
+        genome["config"]["model"] = model
 
     if target == "mini":
         from ouroboros.targets.mini_bench import load_problems
@@ -94,6 +92,7 @@ def run(generation: str, target: str, max_problems: int | None = None) -> list[d
 
     print(f"=== Ouroboros Evaluation: {generation} ===")
     print(f"Target: {target} | Problems: {len(problems)}")
+    print(f"Backend: {genome['config'].get('backend', 'claude-cli')}")
     print(f"Model: {genome['config'].get('model', 'default')}")
     print()
 
@@ -109,25 +108,29 @@ def run(generation: str, target: str, max_problems: int | None = None) -> list[d
         except Exception as e:
             duration = time.time() - start_time
             print(f"ERROR ({duration:.1f}s)")
-            results.append({
-                "problem_id": problem["id"],
-                "resolved": False,
-                "error": str(e),
-                "duration_seconds": duration,
-            })
+            results.append(
+                {
+                    "problem_id": problem["id"],
+                    "resolved": False,
+                    "error": str(e),
+                    "duration_seconds": duration,
+                }
+            )
             continue
 
         duration = time.time() - start_time
 
         score = score_patch(problem, agent_output)
 
-        results.append({
-            "problem_id": problem["id"],
-            "resolved": score["resolved"],
-            "error": score.get("error"),
-            "duration_seconds": duration,
-            "agent_output_length": len(agent_output),
-        })
+        results.append(
+            {
+                "problem_id": problem["id"],
+                "resolved": score["resolved"],
+                "error": score.get("error"),
+                "duration_seconds": duration,
+                "agent_output_length": len(agent_output),
+            }
+        )
 
         status = "PASS" if score["resolved"] else "FAIL"
         print(f"{status} ({duration:.1f}s)")
@@ -146,9 +149,17 @@ def main():
     parser.add_argument("--generation", required=True, help="Generation name (e.g. gen-000)")
     parser.add_argument("--target", choices=["mini", "swe-bench"], default="mini")
     parser.add_argument("--problems", type=int, default=None, help="Max problems to run")
+    parser.add_argument(
+        "--backend", default=None, help="LLM backend (claude-cli, openai, anthropic)"
+    )
+    parser.add_argument("--model", default=None, help="Model name override")
     args = parser.parse_args()
 
-    results = run(args.generation, args.target, args.problems)
+    from ouroboros.engine.generation import validate_generation_name
+
+    validate_generation_name(args.generation)
+
+    results = run(args.generation, args.target, args.problems, args.backend, args.model)
 
     resolved = sum(1 for r in results if r["resolved"])
     sys.exit(0 if resolved > 0 else 1)

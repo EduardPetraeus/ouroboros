@@ -1,37 +1,137 @@
 generation: gen-000
-timestamp: '2026-03-05T03:38:55.412519+00:00'
+timestamp: '2026-03-05T05:35:43.290821+00:00'
 summary:
-  total: 5
-  resolved: 5
-  resolve_rate: 1.0
-  avg_duration_seconds: 8.62
+  total: 25
+  resolved: 23
+  resolve_rate: 0.92
+  avg_duration_seconds: 35.7
 config:
-  model: sonnet
-  timeout_seconds: 120
+  model: haiku
+  timeout_seconds: 300
   max_retries: 0
 results:
 - problem_id: '001'
   resolved: true
   error: null
-  duration_seconds: 7.543935060501099
-  agent_output_length: 487
+  duration_seconds: 14.735346794128418
+  agent_output_length: 1450
 - problem_id: '002'
   resolved: true
   error: null
-  duration_seconds: 10.237912893295288
-  agent_output_length: 419
+  duration_seconds: 18.347431898117065
+  agent_output_length: 1366
 - problem_id: '003'
   resolved: true
   error: null
-  duration_seconds: 6.150911092758179
-  agent_output_length: 266
+  duration_seconds: 17.787848949432373
+  agent_output_length: 1335
 - problem_id: '004'
   resolved: true
   error: null
-  duration_seconds: 9.596900939941406
-  agent_output_length: 646
+  duration_seconds: 12.865753650665283
+  agent_output_length: 1208
 - problem_id: '005'
   resolved: true
   error: null
-  duration_seconds: 9.591074228286743
-  agent_output_length: 555
+  duration_seconds: 19.897737979888916
+  agent_output_length: 1305
+- problem_id: '006'
+  resolved: true
+  error: null
+  duration_seconds: 18.837908029556274
+  agent_output_length: 1462
+- problem_id: '007'
+  resolved: true
+  error: null
+  duration_seconds: 19.009027004241943
+  agent_output_length: 1895
+- problem_id: 008
+  resolved: true
+  error: null
+  duration_seconds: 24.97472834587097
+  agent_output_length: 1683
+- problem_id: 009
+  resolved: true
+  error: null
+  duration_seconds: 19.809133768081665
+  agent_output_length: 1623
+- problem_id: '010'
+  resolved: true
+  error: null
+  duration_seconds: 23.267053842544556
+  agent_output_length: 1662
+- problem_id: '011'
+  resolved: true
+  error: null
+  duration_seconds: 35.313968896865845
+  agent_output_length: 1913
+- problem_id: '012'
+  resolved: true
+  error: null
+  duration_seconds: 45.59876298904419
+  agent_output_length: 2194
+- problem_id: '013'
+  resolved: true
+  error: null
+  duration_seconds: 20.431713104248047
+  agent_output_length: 2518
+- problem_id: '014'
+  resolved: true
+  error: null
+  duration_seconds: 21.9057879447937
+  agent_output_length: 1737
+- problem_id: '015'
+  resolved: true
+  error: null
+  duration_seconds: 22.52691912651062
+  agent_output_length: 2342
+- problem_id: '016'
+  resolved: true
+  error: null
+  duration_seconds: 29.84913206100464
+  agent_output_length: 3024
+- problem_id: '017'
+  resolved: false
+  error: Tests failed
+  duration_seconds: 35.07337784767151
+  agent_output_length: 3326
+- problem_id: 018
+  resolved: true
+  error: null
+  duration_seconds: 27.325321912765503
+  agent_output_length: 2449
+- problem_id: 019
+  resolved: true
+  error: null
+  duration_seconds: 37.93836784362793
+  agent_output_length: 2434
+- problem_id: '020'
+  resolved: true
+  error: null
+  duration_seconds: 66.14814591407776
+  agent_output_length: 2643
+- problem_id: '021'
+  resolved: true
+  error: null
+  duration_seconds: 87.84166598320007
+  agent_output_length: 3202
+- problem_id: '022'
+  resolved: true
+  error: null
+  duration_seconds: 112.53752827644348
+  agent_output_length: 2980
+- problem_id: '023'
+  resolved: true
+  error: null
+  duration_seconds: 47.01167392730713
+  agent_output_length: 2924
+- problem_id: '024'
+  resolved: false
+  error: Tests failed
+  duration_seconds: 90.75456404685974
+  agent_output_length: 3221
+- problem_id: '025'
+  resolved: true
+  error: null
+  duration_seconds: 22.67616891860962
+  agent_output_length: 2967

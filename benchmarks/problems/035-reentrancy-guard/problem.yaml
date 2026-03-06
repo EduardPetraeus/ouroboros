@@ -1,0 +1,11 @@
+id: "035"
+title: "Fix missing reentrancy guard"
+description: |
+  The NodeProcessor class recursively processes a tree of nodes where each
+  node has a name and a list of children. However, it has no protection
+  against circular references. When a node appears as its own descendant,
+  process() recurses infinitely and causes a RecursionError.
+
+  Expected: Circular references are detected and skipped gracefully.
+  Actual: Circular references cause a stack overflow (RecursionError).
+module: node_processor

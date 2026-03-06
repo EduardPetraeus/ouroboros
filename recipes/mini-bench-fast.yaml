@@ -1,0 +1,7 @@
+name: mini-bench-fast
+description: Quick evolution run with mini-benchmark (3 generations)
+target: mini
+generations: 3
+backend: claude-cli
+model: haiku
+max_problems: 10

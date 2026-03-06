@@ -1,0 +1,11 @@
+id: "006"
+title: "Fix binary search to find first occurrence"
+description: |
+  The binary_search_first function should return the index of the FIRST
+  occurrence of target in a sorted list. It currently returns an arbitrary
+  occurrence when duplicates exist, because it stops at the first match
+  instead of continuing to search left.
+
+  Expected: binary_search_first([1, 2, 2, 2, 3, 4], 2) should return 1
+  Actual: binary_search_first([1, 2, 2, 2, 3, 4], 2) returns 2 or 3
+module: searching

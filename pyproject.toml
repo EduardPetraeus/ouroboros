@@ -3,8 +3,8 @@ requires = ["setuptools>=68.0"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "ouroboros"
-version = "0.1.0"
+name = "ouroboros-agent"
+version = "0.2.0"
 description = "A self-improving coding agent that evolves its own tools, prompts, and strategies"
 requires-python = ">=3.12"
 dependencies = [
@@ -16,6 +16,24 @@ dev = [
     "pytest>=8.0",
     "ruff>=0.3.0",
 ]
+openai = [
+    "openai>=1.0",
+]
+anthropic = [
+    "anthropic>=0.30",
+]
+dashboard = [
+    "streamlit>=1.30",
+    "plotly>=5.0",
+    "matplotlib>=3.8",
+]
+docker = []
+all = [
+    "ouroboros-agent[openai,anthropic,dashboard]",
+]
+
+[project.scripts]
+ouroboros = "ouroboros.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]

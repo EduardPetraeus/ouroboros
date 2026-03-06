@@ -1,0 +1,12 @@
+id: "048"
+title: "Fix permission inheritance for deny rules"
+description: |
+  The permissions module implements role-based access control with inheritance.
+  Each role can have "allow" and "deny" rules, and can inherit from a parent role.
+  Deny rules should take precedence over allow rules.
+
+  The bug is in the inheritance logic: when resolving permissions for a role, it
+  correctly inherits "allow" permissions from the parent role but fails to inherit
+  "deny" permissions. This means a child role can access resources that the parent
+  explicitly blocked, breaking the security model.
+module: permissions

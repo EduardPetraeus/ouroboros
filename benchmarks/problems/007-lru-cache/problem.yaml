@@ -1,0 +1,13 @@
+id: "007"
+title: "Fix LRU cache eviction"
+description: |
+  The LRUCache class should evict the least recently used item when the cache
+  is full. The bug is that accessing an existing key (get) does not update its
+  recency, so frequently accessed items get evicted incorrectly.
+
+  The cache uses an OrderedDict. On get(), it should move the accessed key
+  to the end (most recent), but it doesn't.
+
+  Expected: After get(key), that key becomes most recently used.
+  Actual: get() returns the value but doesn't update access order.
+module: caching

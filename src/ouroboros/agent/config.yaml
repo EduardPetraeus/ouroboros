@@ -1,3 +1,4 @@
-model: sonnet
-timeout_seconds: 120
+backend: claude-cli
+model: haiku
+timeout_seconds: 300
 max_retries: 0

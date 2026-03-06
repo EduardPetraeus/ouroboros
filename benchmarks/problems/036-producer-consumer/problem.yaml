@@ -1,0 +1,13 @@
+id: "036"
+title: "Fix producer-consumer bounded buffer"
+description: |
+  A BoundedBuffer class implements a fixed-capacity queue for producer-consumer
+  communication. Producers call `put(item)` and consumers call `get()`.
+
+  The bug is an off-by-one error in `is_full()`: it uses `>` instead of `>=`
+  when comparing the buffer size to capacity, allowing one extra item beyond
+  the stated capacity.
+
+  Expected: A buffer with capacity 3 should hold at most 3 items.
+  Actual: The buffer accepts 4 items before reporting full.
+module: bounded_buffer

@@ -1,0 +1,14 @@
+id: "028"
+title: "Fix plugin circular dependency detection"
+description: |
+  The plugin_manager module loads plugins that implement a common interface from
+  plugin_interface. Each plugin can declare dependencies on other plugins via a
+  'dependencies' list. The manager resolves load order using topological sort.
+
+  However, when plugins have circular dependencies (A depends on B, B depends on A),
+  the manager enters infinite recursion instead of detecting the cycle and raising
+  a CircularDependencyError. The bug is in plugin_manager.py — the interface module
+  is correct.
+module: plugin_manager
+extra_modules:
+  - plugin_interface

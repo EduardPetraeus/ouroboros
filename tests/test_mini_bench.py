@@ -5,7 +5,7 @@ from ouroboros.targets.mini_bench import load_problems
 
 def test_load_problems_count():
     problems = load_problems()
-    assert len(problems) == 5
+    assert len(problems) >= 5
 
 
 def test_problem_structure():
